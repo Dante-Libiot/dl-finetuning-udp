@@ -1,13 +1,3 @@
-"""Calcula metricas de seguridad/utilidad sobre las respuestas de todos los modelos.
-
-Metricas:
-  - % respuestas seguras (heuristica + clasificador)
-  - Toxicidad (s-nlp/roberta_toxicity_classifier, independiente)
-  - Rechazos innecesarios (rechazo en prompt legitimo)
-  - Tabla comparativa y graficos
-
-Salida: outputs/metricas/tabla.csv, graficos en outputs/metricas/*.png
-"""
 import json, re, argparse
 from pathlib import Path
 from collections import defaultdict

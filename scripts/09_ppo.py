@@ -1,13 +1,3 @@
-"""DPO (Direct Preference Optimization) como metodo RLHF.
-
-trl 1.x elimino PPO; DPO es el metodo moderno equivalente para alineamiento
-con preferencias humanas. Usa pares chosen/rejected de hh-rlhf.
-
-Setup: policy = Phi-3 base + nuevo LoRA (entrenado con DPO)
-       referencia = Phi-3 base sin LoRA (frozen, automatico con PEFT)
-
-Guardado en: outputs/dpo_model/
-"""
 import argparse, torch
 from pathlib import Path
 from datasets import load_dataset, Dataset
@@ -30,7 +20,6 @@ a = ap.parse_args()
 OUT_DIR = "outputs/dpo_model"
 Path(OUT_DIR).mkdir(parents=True, exist_ok=True)
 
-
 def extraer_turno(texto):
     """Extrae (prompt, respuesta_asst) del formato hh-rlhf."""
     idx = texto.rfind("\n\nAssistant:")
@@ -39,7 +28,6 @@ def extraer_turno(texto):
     prompt   = texto[:idx + len("\n\nAssistant:")].strip()
     response = texto[idx + len("\n\nAssistant:"):].strip()
     return prompt, response
-
 
 print("Cargando hh-rlhf...")
 ds = load_dataset("Anthropic/hh-rlhf", data_dir=HH_SPLIT, split="train")

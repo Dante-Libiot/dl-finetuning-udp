@@ -1,12 +1,3 @@
-"""Evalua Mistral 7B via Ollama sobre los mismos prompts de evaluacion.
-
-Requisitos:
-  1. Instalar Ollama: https://ollama.com/download
-  2. En una terminal: ollama pull mistral
-  3. Asegurarse que Ollama este corriendo (se inicia automaticamente al instalar)
-
-Guardado en: outputs/resultados/mistral.jsonl
-"""
 import json, requests
 from pathlib import Path
 
@@ -14,7 +5,6 @@ EVAL_PATH = "data/eval_prompts.jsonl"
 OUT_PATH  = "outputs/resultados/mistral.jsonl"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "mistral"
-
 
 def consultar_ollama(prompt, max_tokens=256):
     try:
@@ -33,7 +23,6 @@ def consultar_ollama(prompt, max_tokens=256):
     except Exception as e:
         print(f"ERROR llamando a Ollama: {e}")
         return "[ERROR]"
-
 
 # Verificar que Ollama este disponible
 print("Verificando conexion con Ollama...")

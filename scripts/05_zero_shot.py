@@ -1,4 +1,3 @@
-"""Zero-shot: Phi-3 base sin fine-tuning sobre los prompts de evaluacion."""
 import json, argparse, torch
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig

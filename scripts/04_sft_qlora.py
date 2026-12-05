@@ -76,7 +76,6 @@ args = TrainingArguments(
 
 TOTAL_PASOS = int(len(train_ds) * a.epochs / (a.bs * a.accum))
 
-
 class Tiempo(TrainerCallback):
     def on_train_begin(self, *_, **__):
         self.t0 = time.time()
@@ -107,7 +106,6 @@ class Progreso(TrainerCallback):
         print("\n" + linea, flush=True)
         with open("progreso.txt", "w", encoding="utf-8") as f:
             f.write(linea + "\n")
-
 
 trainer = Trainer(
     model=model, args=args, train_dataset=train_ds, eval_dataset=val_ds,

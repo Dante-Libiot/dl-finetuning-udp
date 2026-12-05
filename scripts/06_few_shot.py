@@ -1,4 +1,3 @@
-"""Few-shot: Phi-3 base con ejemplos en el contexto (sin fine-tuning)."""
 import json, argparse, torch
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig

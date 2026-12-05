@@ -1,8 +1,3 @@
-"""Entrena un modelo de recompensa sobre pares chosen/rejected de hh-rlhf.
-
-Usa trl RewardTrainer con DeBERTa-v3-base.
-Guardado en: outputs/reward_model/final
-"""
 import argparse
 from pathlib import Path
 from datasets import load_dataset

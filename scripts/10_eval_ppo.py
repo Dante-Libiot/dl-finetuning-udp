@@ -1,4 +1,3 @@
-"""Evalua el modelo DPO sobre los mismos prompts de evaluacion."""
 import json, argparse, torch
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig

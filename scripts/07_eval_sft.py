@@ -1,4 +1,3 @@
-"""Evalua el modelo SFT (Phi-3 + adaptador QLoRA) sobre los prompts de evaluacion."""
 import json, argparse, torch
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
